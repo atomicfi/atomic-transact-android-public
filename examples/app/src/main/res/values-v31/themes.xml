@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The splash screen shows the app icon on the header's navy (Brand.Navy). -->
+    <style name="Theme.Examples" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowSplashScreenBackground">#120D40</item>
+    </style>
+</resources>

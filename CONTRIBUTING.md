@@ -1,6 +1,6 @@
 # Contributing
 
-Atomic's SDK team maintains this SDK and makes all changes to its code, so we don't accept pull requests for SDK changes. We still want to hear about anything that isn't working.
+Atomic's SDK team maintains this repository and makes every change to it, so we don't accept pull requests. We still want to hear about anything that isn't working.
 
 ## Report a bug
 
@@ -22,4 +22,4 @@ Open a [GitHub issue](https://github.com/atomicfi/atomic-transact-android-public
 
 ## Documentation and examples
 
-Fixes to the documentation and the example apps are welcome as pull requests. `AGENTS.md` lists which paths those are.
+To fix the documentation or an example app, open a [GitHub issue](https://github.com/atomicfi/atomic-transact-android-public/issues/new) that says what's wrong. Atomic makes the change in its own repository and publishes it here with the next release.

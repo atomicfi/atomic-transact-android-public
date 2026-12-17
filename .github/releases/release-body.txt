@@ -1,16 +1,21 @@
-## 2026-11-23
+## 2026-12-17
 
 ### Impact
 
-- **Transact can show Portuguese and regional text.** Apps can pass a locale code such as `pt-BR` or `en_CA` in `Config.language`, and the SDK sends Transact one of its supported locales (en-US, en-CA, es-US, fr-CA, pt-BR). A bare language such as `en` takes its region from the device, so existing integrations can get regional text without code changes. Wrappers that pass a config token get the same behavior.
-- **Code that treats `Config.Language` as an enum needs a small update.** It is now a class. `Config.Language.en`, `.es`, `.fr` and `valueOf(String)` keep their signatures, so most integrations compile unchanged. `values()`, `entries`, `name` and exhaustive `when` over it no longer compile. `valueOf` now accepts any locale code instead of throwing on unknown values.
+This release makes it easier to integrate Payments Hub directly into your app's native navigation. Building on the native API client introduced in 3.28.0, you can now display accounts in your own interface and open the corresponding Payments Hub experience on its own screen. You can also prepare Transact ahead of time to reduce the time users spend waiting for content to load.
+
+We've also made the SDK easier to use from Java, fixed an issue where one Back press on Android 16 could reach Transact twice, and fixed cancelled API calls that could wait for their request to finish.
 
 ### Changes
 
-- Added public Kotlin models for Payments Hub accounts, companies, suggestions and actions in `financial.atomic.transact.api`
-- Added `TransactSession.apiClient` to read Payments Hub data, search companies and execute actions without presenting Transact
-- Added Portuguese and full locale codes to `Config.language`, resolved to the locales Transact supports. `Config.Language` is now a class instead of an enum
-- Added `Config.Platform.hostFramework` for wrapper SDKs, reported the wrapper version in telemetry, and reported React Native and Capacitor token sessions under their own platform instead of native. `Platform`'s constructor and `copy` gain the parameter, and `encode()` now returns `Map<String, Any?>`
+- **Native Payments Hub navigation.** Use `TransactSession.push(activity, deeplink)` to open a specific account or Payments Hub destination on its own screen in your app. Back returns to your activity
+- **Transact prewarming.** Call `TransactSession.prewarm(context, scope, tasks)` to begin preparing Transact before the user opens it. Payments Hub stays prepared across multiple account selections
+- **Java builders and static methods.** Java apps can build `Config` and its nested types with builders, such as `Config.builder(token, scope, tasks)` and `Config.Task.builder()`, and call `Transact.present` and the other `Transact` entry points as static methods. Adding an optional property no longer breaks Java call sites
+- Fixed an issue where one Back press on Android 16 reached Transact twice when the host app targets API 36, so `Transact.present` hosts got two `onClose` callbacks. A hidden in-app browser also no longer takes Back (#345, #350)
+- Fixed cancelling a `TransactSession.apiClient` call before its connection opened, which could wait up to 60 seconds for the request instead of returning at once
+- Replaced `uplinkSessionUrl` in `Config` and `TransactSession.Config` with `customerUplinkSession`. Integrations supplying their own Uplink session should now pass `Config.CustomerUplinkSession(url, credential)`
+- Recorded whether Java or Kotlin code opened Transact in SDK telemetry
+- Added example apps for Deposit, Switch, Manage and a native Payments Hub, each built on `TransactSession` and able to create its own sandbox token, plus Java examples for Deposit, Switch and Manage (#358, #362)
 
 ### Products
 
@@ -43,5 +48,4 @@
 | Tested Target SDK | 36         | 36            |
 
 JetBrains tests Kotlin 1.9.x only through AGP 8.1, so the Kotlin Gradle plugin warns that AGP 8.6+ is above its tested range. The warning is expected. The build works, and CI verifies the legacy artifact against it.
-
 
